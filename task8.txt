@@ -1,0 +1,77 @@
+TASK 8
+a. Examine and write a PHP script for updating required user information in the
+database.
+b. Write a PHP script for deleting a specified user from the database.
+Aim: Examine and write a PHP script for updating required user information in the database.
+Program:
+<?php
+// Connect to database
+$conn = new mysqli("localhost", "root", "", "userdatabasenew");
+// Check connection
+if ($conn->connect_error) {
+ die("Connection failed: " . $conn->connect_error);
+}
+// Update user information
+if (isset($_POST['update'])) {
+ $id = $_POST['id'];
+ $username = $_POST['username'];
+ $email = $_POST['email'];
+ $sql = "UPDATE users SET username=?, email=? WHERE id=?";
+ $stmt = $conn->prepare($sql);
+ $stmt->bind_param("ssi", $username, $email, $id);
+ if ($stmt->execute()) {
+ echo "User information updated successfully!";
+ } else {
+ echo "Error updating user.";
+ }
+ $stmt->close();
+}
+$conn->close();
+?>
+<form method="post">
+ Enter User ID:
+ <input type="number" name="id" required><br><br>
+ Enter New Username:
+ <input type="text" name="username" required><br><br>
+ Enter New Email:
+ <input type="email" name="email" required><br><br>
+ <input type="submit" name="update" value="Update User">
+</form>
+
+
+
+Aim: Write a PHP script for deleting a specified user from the database.
+Program:
+
+
+<?php
+// Connect to database
+$conn = new mysqli("localhost", "root", "", "userdatabasenew");
+// Check connection
+if ($conn->connect_error) {
+ die("Connection failed: " . $conn->connect_error);
+}
+// Delete user information
+if (isset($_POST['delete'])) {
+ $id = $_POST['id'];
+ $sql = "DELETE FROM users WHERE id=?";
+ $stmt = $conn->prepare($sql);
+ $stmt->bind_param("i", $id);
+ if ($stmt->execute()) {
+ if ($stmt->affected_rows > 0) {
+ echo "User deleted successfully!";
+ } else {
+ echo "User ID not found.";
+ }
+ } else {
+ echo "Error deleting user.";
+ }
+ $stmt->close();
+}
+$conn->close();
+?>
+<form method="post">
+ Enter User ID:
+ <input type="number" name="id" required><br><br>
+ <input type="submit" name="delete" value="Delete User">
+</form>
