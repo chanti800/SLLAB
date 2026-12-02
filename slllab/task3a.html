@@ -1,0 +1,36 @@
+
+<html>
+<head>
+<title>Multiplication Table</title>
+
+<script>
+var rows = prompt("Enter rows:");
+var cols = prompt("Enter columns:");
+
+if(rows == "" || rows == null)
+    rows = 10;
+
+if(cols == "" || cols == null)
+    cols = 10;
+
+var output = "<table border='1'>";
+
+for(var i = 1; i <= rows; i++) {
+    output += "<tr>";
+
+    for(var j = 1; j <= cols; j++) {
+        output += "<td>" + (i*j) + "</td>";
+    }
+
+    output += "</tr>";
+}
+
+output += "</table>";
+
+document.write(output);
+</script>
+
+</head>
+<body>
+</body>
+</html>

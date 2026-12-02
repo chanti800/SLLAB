@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<script>
+function validate() {
+    var name = document.getElementById("name").value;
+    var email = document.getElementById("email").value;
+    var pass = document.getElementById("pass").value;
+    var cpass = document.getElementById("cpass").value;
+
+    if(name == "") {
+        alert("Enter your name");
+        return false;
+    }
+
+    if(email == "" || !email.includes("@")) {
+        alert("Enter valid email");
+        return false;
+    }
+
+    if(pass == "") {
+        alert("Enter password");
+        return false;
+    }
+
+    if(pass != cpass) {
+        alert("Password mismatch");
+        return false;
+    }
+
+    alert("Form submitted successfully");
+    return true;
+}
+</script>
+</head>
+
+<body>
+<form onsubmit="return validate()">
+
+    Name:
+    <input type="text" id="name"><br><br>
+
+    Email:
+    <input type="text" id="email"><br><br>
+
+    Password:
+    <input type="password" id="pass"><br><br>
+
+    Confirm Password:
+    <input type="password" id="cpass"><br><br>
+
+    <input type="submit" value="Submit">
+    <input type="reset" value="Reset">
+
+</form>
+</body>
+</html>

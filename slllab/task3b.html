@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Toggle</title>
+
+    <style>
+        body {
+            text-align: center;
+        }
+
+        img {
+            width: 300px;
+            height: 200px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Toggle Between Two Images</h1>
+
+<img id="pic" src="C:/Users/shivk/OneDrive/Pictures/Screenshots/SEM-2 2025/SL_LAB/task_1a/kane2.jpg">
+
+<br><br>
+
+<button onclick="toggle()">Toggle Image</button>
+
+<script>
+function toggle() {
+    var img = document.getElementById("pic");
+
+    if(img.src.includes("kane2.jpg")) {
+        img.src = "C:/Users/shivk/OneDrive/Pictures/Screenshots/SEM-2 2025/SL_LAB/task_1a/kane1.jpg";
+    }
+    else {
+        img.src = "C:/Users/shivk/OneDrive/Pictures/Screenshots/SEM-2 2025/SL_LAB/task_1a/kane2.jpg";
+    }
+}
+</script>
+
+</body>
+</html>

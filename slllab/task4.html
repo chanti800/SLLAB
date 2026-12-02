@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>To-Do List</title>
+
+<style>
+body {
+    text-align: center;
+    font-family: Arial;
+}
+
+li {
+    margin: 10px;
+}
+
+.completed {
+    text-decoration: line-through;
+    color: gray;
+}
+</style>
+</head>
+
+<body>
+
+<h2>To-Do List</h2>
+
+<input type="text" id="task" placeholder="Enter task">
+<button onclick="addTask()">Add</button>
+
+<ul id="list"></ul>
+
+<script>
+function addTask() {
+    var input = document.getElementById("task");
+    var value = input.value;
+
+    if(value == "") return;
+
+    var li = document.createElement("li");
+
+    li.innerHTML = value +
+    ' <button onclick="this.parentElement.remove()">Delete</button>';
+
+    li.onclick = function() {
+        li.classList.toggle("completed");
+    };
+
+    document.getElementById("list").appendChild(li);
+
+    input.value = "";
+}
+</script>
+
+</body>
+</html>
