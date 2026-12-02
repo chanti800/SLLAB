@@ -1,0 +1,170 @@
+TASK 12
+Develop a AJAX application to retrieve the contents of database. Example: Consider a webpage with a dropdown list of set of names, as user selects a name the application should be able to display selected user personal information( username, Phone number, Email-id, Place) in a table. When user selects other name, other user information should be displayed without reloading the page.
+
+
+Aim:Develop a AJAX application to retrieve the contents of database. Example: Consider a webpage with a dropdown list of set of names, as user selects a name the application should be able to display selected user personal information( username, Phone number, Email-id, Place) in a table. When user selects other name, other user information should be displayed without reloading the page.
+
+Program:
+1. Create Database and Table
+Open your browser and enter:
+http://localhost/phpmyadmin
+1.	Click New.
+2.	Create a database named ajax_db.
+3.	Select the database ajax_db.
+4.	Click the SQL tab.
+5.	Execute the following SQL query.
+
+
+
+
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50),
+    phone VARCHAR(15),
+    email VARCHAR(100),
+    place VARCHAR(50)
+);
+INSERT INTO users (username, phone, email, place)
+VALUES('Alice', '9876543210', 'alice@gmail.com', 'Hyderabad'),
+('Bob', '9876543211', 'bob@gmail.com', 'Chennai'),
+('Charlie', '9876543212', 'charlie@gmail.com', 'Bangalore'),
+('David', '9876543213', 'david@gmail.com', 'Mumbai');
+
+
+
+Task12.html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AJAX Database Example</title>
+
+    <style>
+        table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse;
+            padding: 8px;
+        }
+    </style>
+
+</head>
+<body>
+
+    <h2>AJAX - Retrieve User Information</h2>
+
+    <!-- Dropdown list of names -->
+    <select id="username" onchange="showUser(this.value)">
+
+        <option value="">Select a user</option>
+        <option value="1">Alice</option>
+        <option value="2">Bob</option>
+        <option value="3">Charlie</option>
+        <option value="4">David</option>
+
+    </select>
+
+    <br><br>
+
+    <!-- Display user information -->
+    <div id="result">
+        User information will be displayed here.
+    </div>
+
+    <script>
+
+    function showUser(id) {
+
+        // Check whether user is selected
+        if (id == "") {
+            document.getElementById("result").innerHTML = "";
+            return;
+        }
+
+        // Create XMLHttpRequest object
+        var xhttp = new XMLHttpRequest();
+
+        // Receive response from PHP
+        xhttp.onreadystatechange = function() {
+
+            if (this.readyState == 4 && this.status == 200) {
+
+                // Display user information
+                document.getElementById("result").innerHTML =
+                    this.responseText;
+
+            }
+
+        };
+
+        // Send GET request to PHP file
+        xhttp.open("GET", "getuser.php?id=" + id, true);
+
+        xhttp.send();
+
+    }
+
+    </script>
+
+</body>
+</html>
+
+getuser.php
+
+<?php
+
+// Connect to MySQL database
+$conn = mysqli_connect("localhost", "root", "", "ajax_db");
+
+// Check database connection
+if (!$conn) {
+    die("Connection failed");
+}
+
+// Get selected user ID
+$id = intval($_GET['id']);
+
+// SQL query to retrieve user information
+$sql = "SELECT * FROM users WHERE id = $id";
+
+// Execute query
+$result = mysqli_query($conn, $sql);
+
+// Display user details in table
+if (mysqli_num_rows($result) > 0) {
+
+    echo "<table>";
+
+    echo "<tr>
+            <th>Username</th>
+            <th>Phone</th>
+            <th>Email ID</th>
+            <th>Place</th>
+          </tr>";
+
+    while ($row = mysqli_fetch_assoc($result)) {
+
+        echo "<tr>";
+
+        echo "<td>" .($row['username']) . "</td>";
+
+        echo "<td>" .($row['phone']) . "</td>";
+
+        echo "<td>" .($row['email']) . "</td>";
+
+        echo "<td>" .($row['place']) . "</td>";
+
+        echo "</tr>";
+
+    }
+
+    echo "</table>";
+
+} else {
+
+    echo "No user found";
+
+}
+
+// Close database connection
+mysqli_close($conn);
+
+?>
