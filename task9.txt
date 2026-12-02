@@ -1,0 +1,205 @@
+TASK 9 :
+Create an XML file along with its DTD for a catalog of four stroke motorbikes, where each motor bike has the following child elements – make, model, year, color, engine, chassis number and accessories. The engine element has the child elements engine number, number of cylinders, type of fuel. The accessories element has the attributes like disc brake, auto-start and radio. Display the XML file as follows.
+The contents should be displayed in a table. The header of the table should be in color GREY. And the field names/columns should be capitalized and in bold. Use own colors for styling using XML schemas XSL and CSS for the above purpose.
+
+Program:
+m.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="motorbike_catalog.xsl"?>
+
+<!DOCTYPE catalog SYSTEM "motorbike_catalog.dtd">
+
+<catalog>
+
+    <motorbike>
+        <make>Honda</make>
+        <model>CBR500R</model>
+        <year>2023</year>
+        <color>Red</color>
+        <engine>
+            <engine_number>EN123456</engine_number>
+            <number_of_cylinders>2</number_of_cylinders>
+            <type_of_fuel>Petrol</type_of_fuel>
+        </engine>
+        <chassis_number>CH123456789</chassis_number>
+        <accessories disc_brake="yes" auto_start="yes" radio="no"/>
+    </motorbike>
+
+    <motorbike>
+        <make>Yamaha</make>
+        <model>R15</model>
+        <year>2022</year>
+        <color>Blue</color>
+        <engine>
+            <engine_number>EN987654</engine_number>
+            <number_of_cylinders>1</number_of_cylinders>
+            <type_of_fuel>Petrol</type_of_fuel>
+        </engine>
+        <chassis_number>CH987654321</chassis_number>
+        <accessories disc_brake="yes" auto_start="yes" radio="yes"/>
+    </motorbike>
+
+    <motorbike>
+        <make>TVS</make>
+        <model>Apache RTR</model>
+        <year>2024</year>
+        <color>Black</color>
+        <engine>
+            <engine_number>EN456789</engine_number>
+            <number_of_cylinders>1</number_of_cylinders>
+            <type_of_fuel>Petrol</type_of_fuel>
+        </engine>
+        <chassis_number>CH456789123</chassis_number>
+        <accessories disc_brake="yes" auto_start="no" radio="no"/>
+    </motorbike>
+
+    <motorbike>
+        <make>Kawasaki</make>
+        <model>Ninja 300</model>
+        <year>2023</year>
+        <color>Green</color>
+        <engine>
+            <engine_number>EN654321</engine_number>
+            <number_of_cylinders>2</number_of_cylinders>
+            <type_of_fuel>Petrol</type_of_fuel>
+        </engine>
+        <chassis_number>CH654321987</chassis_number>
+        <accessories disc_brake="yes" auto_start="yes" radio="no"/>
+    </motorbike>
+
+</catalog>
+
+motorbike_catalog.dtd
+<!ELEMENT catalog (motorbike+)>
+
+<!ELEMENT motorbike
+(make, model, year, color, engine, chassis_number, accessories)>
+
+<!ELEMENT make (#PCDATA)>
+<!ELEMENT model (#PCDATA)>
+<!ELEMENT year (#PCDATA)>
+<!ELEMENT color (#PCDATA)>
+
+<!ELEMENT engine
+(engine_number, number_of_cylinders, type_of_fuel)>
+
+<!ELEMENT engine_number (#PCDATA)>
+<!ELEMENT number_of_cylinders (#PCDATA)>
+<!ELEMENT type_of_fuel (#PCDATA)>
+
+<!ELEMENT chassis_number (#PCDATA)>
+
+<!ELEMENT accessories EMPTY>
+
+<!ATTLIST accessories
+    disc_brake (yes|no) #REQUIRED
+    auto_start (yes|no) #REQUIRED
+    radio (yes|no) #REQUIRED>
+motorbike_catalog.xsl
+
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xsl:stylesheet version="1.0"
+xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+
+<xsl:output method="html" encoding="UTF-8"/>
+
+<xsl:template match="/">
+
+<html>
+<head>
+    <title>Motorbike Catalog</title>
+    <link rel="stylesheet"
+          type="text/css" href="style.css"/>
+</head>
+
+<body>
+
+<h1>Motorbike Catalog</h1>
+
+<table>
+
+<tr>
+    <th>MAKE</th>
+    <th>MODEL</th>
+    <th>YEAR</th>
+    <th>COLOR</th>
+    <th>ENGINE NUMBER</th>
+    <th>CYLINDERS</th>
+    <th>FUEL TYPE</th>
+    <th>CHASSIS NUMBER</th>
+    <th>DISC BRAKE</th>
+    <th>AUTO START</th>
+    <th>RADIO</th>
+</tr>
+
+<xsl:for-each select="catalog/motorbike">
+
+<tr>
+    <td><xsl:value-of select="make"/></td>
+    <td><xsl:value-of select="model"/></td>
+    <td><xsl:value-of select="year"/></td>
+    <td><xsl:value-of select="color"/></td>
+
+    <td><xsl:value-of select="engine/engine_number"/></td>
+
+    <td><xsl:value-of
+        select="engine/number_of_cylinders"/></td>
+
+    <td><xsl:value-of
+        select="engine/type_of_fuel"/></td>
+
+    <td><xsl:value-of select="chassis_number"/></td>
+
+    <td><xsl:value-of
+        select="accessories/@disc_brake"/></td>
+
+    <td><xsl:value-of
+        select="accessories/@auto_start"/></td>
+
+    <td><xsl:value-of
+        select="accessories/@radio"/></td>
+</tr>
+
+</xsl:for-each>
+
+</table>
+
+</body>
+</html>
+
+</xsl:template>
+</xsl:stylesheet>
+style.css
+
+
+body {
+    font-family: Arial;
+    background-color: lightyellow;
+    text-align: center;
+}
+
+h1 {
+    color: darkblue;
+}
+
+table {
+    width: 95%;
+    margin: auto;
+    border-collapse: collapse;
+}
+
+th {
+    background-color: grey;
+    color: white;
+    font-weight: bold;
+}
+
+td, th {
+    border: 1px solid black;
+    padding: 10px;
+}
+
+td {
+    background-color: lightblue;
+}
