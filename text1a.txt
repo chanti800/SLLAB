@@ -1,0 +1,97 @@
+      <!DOCTYPE html>
+<html>
+<head>
+<title> My Portfolio </title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1> My Portfolio </h1>
+</header>
+<section class = "Profile">
+<img src="C:\Users\THOUFIQ\Desktop\SL lab\captain-america-3840x2160-24354.jpg"alt="Profile Picture">
+<h2> Shaik Thoufiq </h2>
+<p> Web Developer| Designer | calisthenics  </p>
+</section>
+<section class = "skills">
+<h2> skills </h2>
+<ul>
+<li> HTML </li>
+<li> CSS </li>
+<li> java script </li>
+<li> react </li>
+</ul>
+</section>
+<section class ="Projects">
+<h2> Projects </h2>
+<div class =" Project">
+<h3> Project 1 </h3>
+<p> Description of your project </p>
+</div>
+<div class= "Project">
+<h3> Project 2 </h3>
+<p> Description of your project </p>
+</div>
+</section>
+<section class="Contact">
+<h2> Contact me </h2>
+<p> Email:thoufiqshaik@gmail.com</p>
+<p> linkedin:<a href = "#"> linkedin.com/in/thoufiq</a></p>
+</section>
+</body>
+</html>
+
+
+The CSS code:
+
+
+body{
+font-family: Arial,Sans-Serif;
+margin:0;
+padding:0;
+text-align:center;
+background-color:#f4f4f4;
+}
+
+header{
+background-color:#333;
+color:white;
+padding:20px;
+}
+
+.Profile img{
+width:450px;
+border-radius:50%;
+margin-top:20px;
+}
+
+.Profile h2{
+margin:10px 0;
+}
+
+.skills, .Projects, .Contact{
+background : white;
+margin : 20px;
+padding : 20px;
+border-radius :10px;
+box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.skills ul{
+list-style: none;
+padding: 0;
+}
+
+.skills li{
+background :#333;
+color :white;
+display :inline-block;
+padding: 10px;
+margin :5px;
+border-radius:5px;
+}
+
+.Contact a{
+color : #0073e6;
+text-decoration: none;
+}k

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang = "en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content = "width = device-width, initial-scale = 1.0">
+<title>Class Time-Table</title>
+<style>
+body{
+font-family : Arial, sans-serif;
+text-align: center;
+margin: 20px;
+}
+table {
+width: 80%;
+margin: auto;
+border-collapse: collapse;
+}
+th,td {
+border : 1px solid black;
+padding : 10px;
+text-align: center;
+}
+th{
+background-color : #4CAF50;
+color : white;
+}
+tr:nth-child(even){
+background-color : #f2f2f2;
+}
+</style>
+</head>
+<body>
+<h2>Class Time-Table</h2>
+<table>
+<tr>
+<th>day/period</th>
+<th>9:00 - 10:00</th>
+<th>10:00 - 11:00</th>
+<th>11:00 - 12:00</th>
+<th>12:00 - 1:00</th>
+<th>1:00 - 2:00</th>
+<th>2:00 - 3:00</th>
+<th>3:00 - 4:00</th>
+</tr>
+<tr>
+<td>Monday</td>
+<td>Math</td>
+<td>Science</td>
+<td>English</td>
+<td rowspan = "5">Lunch</td>
+<td>History</td>
+<td>GEography</td>
+<td>PE</td>
+</tr>
+<tr>
+<td>Tuesday</td>
+<td>Telugu</td>
+<td>Hindi</td>
+<td>English</td>
+<td>Math</td>
+<td>Science</td>
+<td>Social</td>
+</tr>
+<tr>
+<td>Wednesday</td>
+<td>English</td>
+<td>Arts</td>
+<td>Science</td>
+<td>Telugu</td>
+<td>Math</td>
+<td>Hindi</td>
+</tr>
+<tr>
+<td>Thursday</td>
+<td>Math</td>
+<td>Science</td>
+<td>Social</td>
+<td>English</td>
+<td>Hindi</td>
+<td>Arts</td>
+</tr>
+<tr>
+<td>Friday</td>
+<td>Math</td>
+<td>Science</td>
+<td>Social</td>
+<td>Music</td>
+<td>Music</td>
+<td>PE</td>
+</tr>
+</table>
+</body>
+</html>

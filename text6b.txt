@@ -1,0 +1,49 @@
+<?php
+if (isset($_POST['setCookie'])) {
+    setcookie("user", $_POST['username'],
+              time() + (86400 * 30), "/");
+    echo "Cookie set successfully!<br>";
+}
+
+if (isset($_POST['getCookie'])) {
+    if (isset($_COOKIE['user'])) {
+        echo "Stored Cookie Value: " . $_COOKIE['user'] . "<br>";
+    } else {
+        echo "Cookie not available or deleted!<br>";
+    }
+}
+
+if (isset($_POST['deleteCookie'])) {
+    setcookie("user", "", time() - 3600, "/");
+    echo "Cookie deleted successfully!<br>";
+}
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cookie Example</title>
+</head>
+<body>
+
+<form method="post">
+    <label>Enter Username:</label>
+    <input type="text" name="username" required>
+    <button type="submit" name="setCookie">Set Cookie</button>
+</form>
+
+<br>
+
+<form method="post">
+    <button type="submit" name="getCookie">Get Cookie</button>
+</form>
+
+<br>
+
+<form method="post">
+    <button type="submit" name="deleteCookie">Delete Cookie</button>
+</form>
+
+</body>
+</html>

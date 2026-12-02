@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script type="text/javascript">
+function validateForm()
+{
+var fname=document.getElementById("fname").value;
+var lname=document.getElementById("lname").value;
+var emailid=document.getElementById("emailid").value;
+var userid=document.getElementById("userid").value;
+var pass=document.getElementById("pass").value;
+var cpass=document.getElementById("cpass").value;
+var regex = /^[a-zA-Z][a-zA-Z0-9._-]*@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+var valid=true;
+document.getElementById("e1").innerText="";
+document.getElementById("e2").innerText="";
+document.getElementById("e3").innerText="";
+document.getElementById("e4").innerText="";
+document.getElementById("e5").innerText="";
+document.getElementById("e6").innerText="";
+if(fname==""){
+document.getElementById("e1").style.color="red";
+document.getElementById("e1").innerText="First Name is required";
+valid=false;
+}
+if(lname==""){
+document.getElementById("e2").style.color="red";
+document.getElementById("e2").innerText="Last Name is required";
+valid=false;
+}
+if(emailid==""){
+document.getElementById("e3").style.color="red";
+document.getElementById("e3").innerText="Email is required";
+valid=false;
+}
+else if(!regex.test(emailid)){
+document.getElementById("e3").style.color="red";
+document.getElementById("e3").innerText="Incorrect Email Id";
+valid=false;
+}
+if(userid==""){
+document.getElementById("e4").style.color="red";
+document.getElementById("e4").innerText="User Id is required";
+valid=false;
+}
+if(pass==""){
+document.getElementById("e5").style.color="red";
+document.getElementById("e5").innerText="Password is required";
+valid=false;
+}
+if(cpass==""){
+document.getElementById("e6").style.color="red";
+document.getElementById("e6").innerText="Confirm Password is required";
+valid=false;
+}
+else if(pass!=cpass){
+document.getElementById("e6").style.color="red";
+document.getElementById("e6").innerText="Password mismatch";
+valid=false;
+}
+return valid;
+}
+</script>
+</head>
+<body>
+<center>
+<form name = "f" onsubmit = "return validateForm()">
+<h2>
+First Name:
+<input type = "text" id = "fname">
+<p id = "e1"></p>
+Last Name:
+<input type = "text" id = "lname">
+<p id = "e2"></p>
+Email Id:
+<input type = "text" id = "emailid">
+<p id = "e3"></p>
+User Id:
+<input type = "text" id = "userid">
+<p id = "e4"></p>
+Password:
+<input type = "password" id = "pass">
+<p id = "e5"></p>
+Confirm Password:
+<input type = "password" id = "cpass">
+<p id = "e6"></p>
+<input type = "submit" value = "Submit">
+<input type = "reset" value = "Reset">
+</h2>
+</form>
+</center>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login and User Details</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+.container {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 300px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+input {
+    width: 80%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+button {
+    padding: 10px 15px;
+    background: #28a745;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+#userForm, #userTable {
+    display: none;
+}
+
+table {
+    width: 300px;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: white;
+    color: black;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="loginForm">
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+</div>
+
+<div class="container" id="userForm">
+    <h2>User Details</h2>
+    <input type="text" id="name" placeholder="Name">
+    <input type="text" id="city" placeholder="City">
+    <input type="text" id="phone" placeholder="Phone No">
+    <button onclick="submitDetails()">Submit</button>
+</div>
+
+<table id="userTable">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>City</th>
+            <th>Phone No</th>
+        </tr>
+    </thead>
+    <tbody id="userDetails"></tbody>
+</table>
+
+<script>
+let sessionTimeout;
+let sessionActive = false;
+
+function login() {
+    let username = document.getElementById("username").value;
+    let password = document.getElementById("password").value;
+
+    if (username === "admin" && password === "admin") {
+        sessionActive = true;
+
+        document.getElementById("loginForm").style.display = "none";
+        document.getElementById("userForm").style.display = "block";
+
+        startSessionTimer();
+    } else {
+        alert("Invalid credentials!");
+    }
+}
+
+function startSessionTimer() {
+    clearTimeout(sessionTimeout);
+
+    sessionTimeout = setTimeout(() => {
+        sessionActive = false;
+
+        alert("Session expired! Please log in again.");
+
+        document.getElementById("userForm").style.display = "none";
+        document.getElementById("loginForm").style.display = "block";
+    }, 30000);
+}
+
+function submitDetails() {
+    if (!sessionActive) {
+        alert("Session expired! Please log in again.");
+        return;
+    }
+
+    let name = document.getElementById("name").value;
+    let city = document.getElementById("city").value;
+    let phone = document.getElementById("phone").value;
+
+    if (name === "" || city === "" || phone === "") {
+        alert("Please fill all fields.");
+        return;
+    }
+
+    let tableRow = document.createElement("tr");
+
+    tableRow.innerHTML = `<td>${name}</td><td>${city}</td><td>${phone}</td>`;
+
+    document.getElementById("userDetails").appendChild(tableRow);
+    document.getElementById("userForm").style.display = "none";
+    document.getElementById("userTable").style.display = "block";
+
+    clearTimeout(sessionTimeout);
+    sessionActive = false;
+}
+</script>
+
+</body>
+</html>
