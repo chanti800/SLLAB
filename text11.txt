@@ -1,0 +1,125 @@
+TASK 11
+Create a JQuery AJAX application to retrieve the contents of PHP file. Example: Consider a webpage with textbox to search for a name, as the user enter a character, the application should display all the suggested names with that character, if no match display no suggests message.
+Aim: Create a JQuery AJAX application to retrieve the contents of PHP file. Example: Consider a webpage with textbox to search for a name, as the user enter a character, the application should display all the suggested names with that character, if no match display no suggests message.
+Program:
+
+Task11.html
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live Name Suggestion</title>
+
+    <!-- Include jQuery library -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+</head>
+<body>
+
+    <h2>Search for a Name</h2>
+
+    <!-- Textbox to enter a name -->
+    <input type="text" id="searchBox" placeholder="Start typing...">
+
+    <!-- Display suggested names -->
+    <div id="suggestions"></div>
+
+    <script>
+
+    $(document).ready(function() {
+
+        // Execute when user types in textbox
+        $("#searchBox").on("keyup", function() {
+
+            // Get the entered text
+            let query = $(this).val();
+
+            // Check whether textbox is empty
+            if (query.length > 0) {
+
+                // Send AJAX request to PHP file
+                $.ajax({
+
+                    url: "search.php",
+                    type: "GET",
+                    data: { query: query },
+
+                    // Receive response from PHP
+                    success: function(response) {
+
+                        // Display suggested names
+                        $("#suggestions").text(response);
+
+                    },
+
+                    // Display error message
+                    error: function() {
+                        $("#suggestions").text("Error fetching data.");
+                    }
+
+                });
+
+            } else {
+
+                // Clear suggestions when textbox is empty
+                $("#suggestions").text("");
+
+            }
+
+        });
+
+    });
+
+    </script>
+
+</body>
+</html>
+
+Search.php
+
+
+<?php
+
+// List of sample names
+$names = ["Alice", "Bob", "Charlie", "David",
+          "Emma", "Ethan", "Sophia", "Samuel",
+          "Olivia", "Liam"];
+
+// Check whether query is received
+if (isset($_GET['query'])) {
+
+    // Get the entered character
+    $query = trim($_GET['query']);
+
+    // Create empty suggestions list
+    $suggestions = [];
+
+    // Search for matching names
+    if ($query != "") {
+
+        foreach ($names as $name) {
+
+            if (stripos($name, $query) !== false) {
+
+                $suggestions[] = $name;
+
+            }
+
+        }
+
+    }
+
+    // Display matching names
+    if (empty($suggestions)) {
+
+        echo "No suggestions";
+
+    } else {
+
+        echo implode(", ", $suggestions);
+
+    }
+
+}
+
+?>
