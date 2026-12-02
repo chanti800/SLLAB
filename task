@@ -1,0 +1,69 @@
+TASK 1
+a. Develop a website displaying your basic portfolio profile using HTML Controls. Implement CSS to
+design the page.
+b. Design a web page to display the class time table using HTML.
+
+TASK 2
+Create a sample form program that collects the first name, last name, email, user id, and password and
+confirms password from the user.
+a. All the inputs are mandatory and email address entered should be in correct format.
+b. Also, the values entered in the password and confirm password textboxes should be the same.
+c. After validating using JavaScript, Report error messages in red color just next to the textbox where
+there is an error.
+
+TASK 3
+a. Design a simple multiplication table using JavaScript asking the user the number ofrows and columns
+as user wants to print.
+b. Design a simple webpage using JavaScript to toggle between two images when user clicks on the
+button provided.
+
+TASK 4
+Develop a To-Do List application using JavaScript. Implement CSS when needed to judge the outlook of
+To-Do list.
+
+TASK 5
+Implement PHP script to design a form to accept the details of 5 different items ,such as item code,
+item name, units sold, and rate. Display the bill in the tabular format. Use only 4 text boxes. (Hint: Use
+of explode function.)
+
+TASK 6
+a. Create a login form with a username and password. Once the user logs in, the second form should
+be displayed to accept user details (name, city,phoneno). If the user doesn’t enter information within
+a specified time limit, expire his session and give a warning
+b. Write a PHP script to store, retrieve and delete data cookies values.
+
+TASK 7
+Design a PHP application for
+a. Organize a database table with user information like username, password and other required
+information.
+b. Design a registration page and insert the data into created database table.
+c. Design a login page and authenticate the user to display home page or else login error.
+
+TASK 8
+a. Examine and write a PHP script for updating required user information in the database.
+b. Write a PHP script for deleting a specified user from the database.
+
+TASK 9
+Create an XML file along with its DTD for a catalog of four stroke motorbikes, where each motor bike
+has the following child elements – make, model, year, color, engine, chassis number and accessories. The
+engine element has the child elements engine number, number of cylinders, type of fuel. The accessories
+element has the attributes like disc brake, auto-start and radio.
+Display the XML file as follows. The contents should be displayed in a table. The header of the table
+should be in color GREY. And the field names/columns should be capitalized and in bold. Use own colors
+for styling using XML schemas XSL and CSS for the above purpose.
+
+TASK 10
+Write a JQuery AJAX program to request data from the server with an HTTP.
+
+TASK 11
+Create a JQuery AJAX application to retrieve the contents of PHP file.
+Example: Consider a webpage with textbox to search for a name, as the user enter a character, the
+application should display all the suggested names with that character, if no match display no suggests
+message.
+
+TASK 12
+Develop a AJAX application to retrieve the contents of database.
+Example: Consider a webpage with a dropdown list of set of names, as user selects a name the application
+should be able to display selected user personal information( username, Phone number, Email-id, Place)
+in a table. When user selects other name, other user information should be displayed without reloading
+the page.
