@@ -1,0 +1,53 @@
+TASK 10
+Write a JQuery AJAX program to request data from the server with an HTTP. Aim: Write a JQuery AJAX program to request data from the server with an HTTP.
+Program:
+
+index.html
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>jQuery AJAX Example</title>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+
+    <script>
+    $(document).ready(function() {
+
+        $("#btn").click(function() {
+
+            $.get("date-time.php", function(data) {
+
+                $("#result").html(data);
+
+            });
+        });
+
+    });
+    </script>
+</head>
+
+<body>
+
+    <h2>jQuery AJAX Example</h2>
+
+    <button id="btn">Get Server Date and Time</button>
+
+    <p id="result"></p>
+
+</body>
+</html>
+
+
+
+date-time.php
+
+
+<?php
+
+echo "Current Server Date and Time: ";
+
+echo date("d-m-Y h:i:s A");
+
+?>
